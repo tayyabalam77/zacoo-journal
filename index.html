@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zacoo 🐾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #faf6f0;
+  --warm-white: #fff9f4;
+  --ink: #2c2118;
+  --ink-light: #6b5744;
+  --ink-muted: #a89080;
+  --terracotta: #c4714a;
+  --terracotta-soft: #e8c4a8;
+  --sage: #8a9e8a;
+  --border: #e8ddd4;
+  --shadow: rgba(44,33,24,0.08);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* ─── LOADING ─── */
+#loading {
+  position: fixed; inset: 0;
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; z-index: 1000;
+}
+
+#loading .paw { font-size: 48px; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:0.4;transform:scale(0.95)} 50%{opacity:1;transform:scale(1.05)} }
+#loading p { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink-muted); }
+
+/* ─── AUTH SCREEN ─── */
+#auth-screen {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.auth-paw { font-size: 64px; }
+.auth-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.auth-subtitle {
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  max-width: 340px;
+  font-weight: 300;
+}
+.auth-dedication {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-light);
+  max-width: 360px;
+  line-height: 1.8;
+  padding: 24px;
+  border-left: 2px solid var(--terracotta-soft);
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.google-btn:hover { box-shadow: 0 4px 16px var(--shadow); transform: translateY(-1px); }
+.google-btn svg { width: 20px; height: 20px; }
+
+/* ─── APP ─── */
+#app { display: none; }
+
+/* ─── HEADER ─── */
+.journal-header {
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-actions { display: flex; gap: 12px; align-items: center; }
+
+.btn {
+  padding: 9px 20px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: white;
+}
+.btn-primary:hover { background: #b56040; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-light);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { background: var(--border); }
+
+.save-status {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+
+/* ─── MAIN LAYOUT ─── */
+.app-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ─── COVER ─── */
+.cover-section {
+  text-align: center;
+  padding: 60px 24px 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.cover-paw { font-size: 80px; margin-bottom: 24px; display: block; }
+
+.cover-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.cover-dates {
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.cover-dedication {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-light);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.9;
+  padding: 28px 32px;
+  border: 1px solid var(--terracotta-soft);
+  border-radius: 4px;
+  background: rgba(232,196,168,0.12);
+}
+
+/* ─── SECTION HEADER ─── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+/* ─── MEMORY GRID ─── */
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.memory-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.memory-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.memory-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: var(--ink-muted);
+}
+
+.memory-card-image img,
+.memory-card-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory-card-body { padding: 16px 20px 20px; }
+
+.memory-card-date {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.memory-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.memory-card-preview {
+  font-size: 13px;
+  color: var(--ink-light);
+  line-height: 1.6;
+  font-weight: 300;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.memory-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+}
+
+/* ─── EMPTY STATE ─── */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--ink-muted);
+}
+
+.empty-state .paw { font-size: 48px; margin-bottom: 16px; display: block; }
+.empty-state h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 300;
+  margin-bottom: 8px;
+  color: var(--ink-light);
+}
+.empty-state p { font-size: 14px; font-weight: 300; line-height: 1.7; }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(44,33,24,0.5);
+  z-index: 200;
+  overflow-y: auto;
+  padding: 40px 16px;
+}
+
+.modal-overlay.open { display: block; }
+
+.modal {
+  background: var(--warm-white);
+  border-radius: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(44,33,24,0.2);
+}
+
+.modal-header {
+  padding: 28px 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--ink-muted);
+  padding: 4px;
+  line-height: 1;
+}
+
+.modal-body { padding: 24px 32px 32px; }
+
+/* ─── FORM ─── */
+.form-group { margin-bottom: 24px; }
+
+.form-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: white;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus { border-color: var(--terracotta); }
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ─── MEDIA UPLOAD ─── */
+.media-upload {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.media-upload:hover { border-color: var(--terracotta); background: rgba(232,196,168,0.08); }
+.media-upload .upload-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+.media-upload p { font-size: 13px; color: var(--ink-muted); font-weight: 300; }
+.media-upload input { display: none; }
+
+.media-previews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.media-preview-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.media-preview-item img,
+.media-preview-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-preview-remove {
+  position: absolute;
+  top: 4px; right: 4px;
+  background: rgba(44,33,24,0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px; height: 22px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── TAGS ─── */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-toggle {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink-light);
+}
+
+.tag-toggle.selected {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: white;
+}
+
+/* ─── VIEW MODAL ─── */
+.view-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.view-media-grid.single { grid-template-columns: 1fr; }
+
+.view-media-item {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.view-section {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.view-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.view-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.view-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.view-date {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+
+.view-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── VIDEO LINK ─── */
+.video-embed {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.video-embed iframe {
+  width: 100%;
+  height: 280px;
+  border: none;
+  display: block;
+}
+
+/* ─── PAW DIVIDER ─── */
+.paw-divider {
+  text-align: center;
+  color: var(--terracotta-soft);
+  font-size: 18px;
+  letter-spacing: 12px;
+  margin: 48px 0;
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 600px) {
+  .journal-header { padding: 16px 20px; }
+  .app-body { padding: 24px 16px 60px; }
+  .cover-name { font-size: 40px; }
+  .memories-grid { grid-template-columns: 1fr; }
+  .modal-body { padding: 20px 20px 28px; }
+  .modal-header { padding: 20px 20px 0; }
+  .media-previews { grid-template-columns: repeat(2, 1fr); }
+  .view-media-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="paw">🐾</div>
+  <p>Opening your journal…</p>
+</div>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-paw">🐾</div>
+  <h1 class="auth-title">Zacoo</h1>
+  <p class="auth-subtitle">A private space to keep your memories safe, forever.</p>
+  <p class="auth-dedication">For Zacoo 🐾<br>who always heard you coming home.<br>So you never forget.</p>
+  <button class="google-btn" onclick="signIn()">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+    </svg>
+    Continue with Google
+  </button>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header class="journal-header">
+    <div class="header-title">🐾 Zacoo</div>
+    <div class="header-actions">
+      <span class="save-status" id="save-status">All saved</span>
+      <button class="btn btn-ghost" onclick="exportData()">Export backup</button>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add memory</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- Cover -->
+    <div class="cover-section">
+      <span class="cover-paw">🐾</span>
+      <h1 class="cover-name">Zacoo</h1>
+      <p class="cover-dates" id="cover-dates">Forever in your heart</p>
+      <p class="cover-dedication">For Zacoo 🐾<br>who always heard you coming home.<br>So you never forget.</p>
+    </div>
+
+    <div class="paw-divider">🐾 🐾 🐾</div>
+
+    <!-- Memories -->
+    <div class="section-header">
+      <h2 class="section-title">Memories</h2>
+      <span style="font-size:13px;color:var(--ink-muted)" id="memory-count"></span>
+    </div>
+
+    <div class="memories-grid" id="memories-grid">
+      <div class="empty-state" style="grid-column:1/-1">
+        <span class="paw">🐾</span>
+        <h3>Your memories live here</h3>
+        <p>Add your first memory to begin.<br>Each photo, video, and story will be kept safe here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">A new memory</h2>
+      <button class="close-btn" onclick="closeModal('add-modal')">×</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label class="form-label">When was this?</label>
+        <input type="date" class="form-input" id="mem-date">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Give this memory a title</label>
+        <input type="text" class="form-input" id="mem-title" placeholder="e.g. Sunday mornings with Zacoo">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Photos or videos</label>
+        <div class="media-upload" onclick="document.getElementById('media-input').click()">
+          <span class="upload-icon">📷</span>
+          <p>Tap to add photos or videos</p>
+          <input type="file" id="media-input" multiple accept="image/*,video/*" onchange="handleMedia(event)">
+        </div>
+        <div class="media-previews" id="media-previews"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Or paste a video link (YouTube, Google Drive…)</label>
+        <input type="text" class="form-input" id="mem-video-link" placeholder="https://...">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">What's the story here?</label>
+        <textarea class="form-textarea" id="mem-story" placeholder="Tell the story of this moment…" style="min-height:130px"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">How do you feel looking at this now?</label>
+        <textarea class="form-textarea" id="mem-feelings" placeholder="Whatever comes to mind…" style="min-height:90px"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">What was Zacoo like that day?</label>
+        <textarea class="form-textarea" id="mem-zacoo" placeholder="Playful? Sleepy? Extra cuddly?…" style="min-height:80px"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tags</label>
+        <div class="tags-row" id="tags-row">
+          <button class="tag-toggle" data-tag="playful" onclick="toggleTag(this)">🐾 playful</button>
+          <button class="tag-toggle" data-tag="sleepy" onclick="toggleTag(this)">😴 sleepy</button>
+          <button class="tag-toggle" data-tag="silly" onclick="toggleTag(this)">😹 silly</button>
+          <button class="tag-toggle" data-tag="loving" onclick="toggleTag(this)">🧡 loving</button>
+          <button class="tag-toggle" data-tag="mischievous" onclick="toggleTag(this)">😼 mischievous</button>
+          <button class="tag-toggle" data-tag="cozy" onclick="toggleTag(this)">🌿 cozy</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
+        <button class="btn btn-ghost" onclick="closeModal('add-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveMemory()">Save memory</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal-overlay" id="view-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="view-title">Memory</h2>
+      <button class="close-btn" onclick="closeModal('view-modal')">×</button>
+    </div>
+    <div class="modal-body" id="view-body"></div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+// ─── CONFIG ───
+// REPLACE THESE with your actual values from Google Cloud Console
+const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+const SCOPES = 'https://www.googleapis.com/auth/drive.appdata';
+const FILE_NAME = 'zacoo-journal.json';
+
+// ─── STATE ───
+let tokenClient;
+let accessToken = null;
+let fileId = null;
+let memories = [];
+let editingId = null;
+let pendingMedia = []; // {dataUrl, type, name}
+let autoSaveTimer;
+
+// ─── INIT ───
+function gisLoaded() {
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: async (resp) => {
+      if (resp.error) { console.error(resp); return; }
+      accessToken = resp.access_token;
+      await loadJournal();
+    }
+  });
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+}
+
+function signIn() {
+  tokenClient.requestAccessToken({ prompt: 'consent' });
+}
+
+// ─── DRIVE ───
+async function loadJournal() {
+  document.getElementById('loading').style.display = 'flex';
+  document.getElementById('auth-screen').style.display = 'none';
+
+  try {
+    const query = encodeURIComponent(`name='${FILE_NAME}'`);
+    const listRes = await fetch(
+      `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,name)&q=${query}`,
+      { headers: { 'Authorization': `Bearer ${accessToken}` } }
+    );
+
+    if (!listRes.ok) throw new Error(await listRes.text());
+
+    const listData = await listRes.json();
+    const files = listData.files;
+
+    if (files && files.length > 0) {
+      fileId = files[0].id;
+
+      const contentRes = await fetch(
+        `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+        { headers: { 'Authorization': `Bearer ${accessToken}` } }
+      );
+
+      if (!contentRes.ok) throw new Error(await contentRes.text());
+
+      const contentText = await contentRes.text();
+      memories = JSON.parse(contentText) || [];
+    } else {
+      memories = [];
+    }
+  } catch(e) {
+    console.error('Could not load journal:', e);
+    memories = [];
+  }
+
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  renderMemories();
+  updateCoverDates();
+}
+
+async function saveToCloud() {
+  document.getElementById('save-status').textContent = 'Saving…';
+  const content = JSON.stringify(memories);
+  const blob = new Blob([content], { type: 'application/json' });
+
+  try {
+    if (fileId) {
+      await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: blob
+      });
+    } else {
+      const meta = { name: FILE_NAME, parents: ['appDataFolder'] };
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+      form.append('file', blob);
+      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${accessToken}` },
+        body: form
+      });
+      const data = await res.json();
+      fileId = data.id;
+    }
+    document.getElementById('save-status').textContent = 'All saved ✓';
+  } catch(e) {
+    document.getElementById('save-status').textContent = 'Save failed – check connection';
+  }
+}
+
+function scheduleAutoSave() {
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(saveToCloud, 3000);
+}
+
+// ─── RENDER ───
+function renderMemories() {
+  const grid = document.getElementById('memories-grid');
+  document.getElementById('memory-count').textContent = memories.length ? `${memories.length} memories` : '';
+
+  if (!memories.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <span class="paw">🐾</span>
+      <h3>Your memories live here</h3>
+      <p>Add your first memory to begin.<br>Each photo, video, and story will be kept safe here.</p>
+    </div>`;
+    return;
+  }
+
+  const sorted = [...memories].sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+  grid.innerHTML = sorted.map(m => {
+    const mediaThumb = m.media && m.media.length
+      ? (m.media[0].type.startsWith('video')
+          ? `<video class="w-full h-full object-cover" src="${m.media[0].dataUrl}" muted></video>`
+          : `<img src="${m.media[0].dataUrl}" alt="">`)
+      : (m.videoLink ? `<div style="display:flex;align-items:center;justify-content:center;height:100%;background:var(--border);font-size:40px">▶️</div>` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:48px">🐾</div>`);
+
+    const tags = (m.tags||[]).map(t => `<span class="tag">${t}</span>`).join('');
+    const dateStr = m.date ? new Date(m.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : '';
+
+    return `<div class="memory-card" onclick="viewMemory('${m.id}')">
+      <div class="memory-card-image">${mediaThumb}</div>
+      <div class="memory-card-body">
+        <div class="memory-card-date">${dateStr}</div>
+        <div class="memory-card-title">${m.title || 'Untitled memory'}</div>
+        <div class="memory-card-preview">${m.story || ''}</div>
+        ${tags ? `<div class="memory-card-tags">${tags}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateCoverDates() {
+  if (!memories.length) return;
+  const dates = memories.map(m => m.date).filter(Boolean).sort();
+  if (dates.length) {
+    const first = new Date(dates[0]+'T00:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+    document.getElementById('cover-dates').textContent = `Memories from ${first}`;
+  }
+}
+
+// ─── ADD / EDIT ───
+function openAddModal(id = null) {
+  editingId = id;
+  pendingMedia = [];
+  document.getElementById('media-previews').innerHTML = '';
+  document.getElementById('modal-title').textContent = id ? 'Edit memory' : 'A new memory';
+
+  const fields = ['date','title','story','feelings','zacoo','video-link'];
+  fields.forEach(f => document.getElementById('mem-'+f).value = '');
+  document.querySelectorAll('.tag-toggle').forEach(t => t.classList.remove('selected'));
+
+  if (id) {
+    const m = memories.find(x => x.id === id);
+    if (m) {
+      document.getElementById('mem-date').value = m.date || '';
+      document.getElementById('mem-title').value = m.title || '';
+      document.getElementById('mem-story').value = m.story || '';
+      document.getElementById('mem-feelings').value = m.feelings || '';
+      document.getElementById('mem-zacoo').value = m.zacoo || '';
+      document.getElementById('mem-video-link').value = m.videoLink || '';
+      pendingMedia = m.media || [];
+      renderMediaPreviews();
+      (m.tags||[]).forEach(tag => {
+        const btn = document.querySelector(`[data-tag="${tag}"]`);
+        if (btn) btn.classList.add('selected');
+      });
+    }
+  } else {
+    document.getElementById('mem-date').value = new Date().toISOString().split('T')[0];
+  }
+
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function handleMedia(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      pendingMedia.push({ dataUrl: ev.target.result, type: file.type, name: file.name });
+      renderMediaPreviews();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function renderMediaPreviews() {
+  const container = document.getElementById('media-previews');
+  container.innerHTML = pendingMedia.map((m,i) => `
+    <div class="media-preview-item">
+      ${m.type.startsWith('video')
+        ? `<video src="${m.dataUrl}" muted style="width:100%;height:100%;object-fit:cover"></video>`
+        : `<img src="${m.dataUrl}" style="width:100%;height:100%;object-fit:cover">`}
+      <button class="media-preview-remove" onclick="removeMedia(${i})">×</button>
+    </div>`).join('');
+}
+
+function removeMedia(i) {
+  pendingMedia.splice(i, 1);
+  renderMediaPreviews();
+}
+
+function toggleTag(btn) {
+  btn.classList.toggle('selected');
+}
+
+function saveMemory() {
+  const title = document.getElementById('mem-title').value.trim();
+  if (!title) { alert('Please add a title for this memory.'); return; }
+
+  const tags = Array.from(document.querySelectorAll('.tag-toggle.selected')).map(t => t.dataset.tag);
+
+  const memory = {
+    id: editingId || Date.now().toString(),
+    date: document.getElementById('mem-date').value,
+    title,
+    story: document.getElementById('mem-story').value.trim(),
+    feelings: document.getElementById('mem-feelings').value.trim(),
+    zacoo: document.getElementById('mem-zacoo').value.trim(),
+    videoLink: document.getElementById('mem-video-link').value.trim(),
+    media: pendingMedia,
+    tags,
+    created: editingId ? memories.find(m=>m.id===editingId)?.created : Date.now(),
+    updated: Date.now()
+  };
+
+  if (editingId) {
+    const idx = memories.findIndex(m => m.id === editingId);
+    if (idx > -1) memories[idx] = memory;
+  } else {
+    memories.unshift(memory);
+  }
+
+  closeModal('add-modal');
+  renderMemories();
+  updateCoverDates();
+  scheduleAutoSave();
+}
+
+// ─── VIEW ───
+function viewMemory(id) {
+  const m = memories.find(x => x.id === id);
+  if (!m) return;
+
+  const dateStr = m.date ? new Date(m.date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : '';
+  const tags = (m.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+
+  let mediaHtml = '';
+  if (m.media && m.media.length) {
+    const cls = m.media.length === 1 ? 'single' : '';
+    mediaHtml = `<div class="view-media-grid ${cls}">${m.media.map(med =>
+      med.type.startsWith('video')
+        ? `<video class="view-media-item" controls src="${med.dataUrl}"></video>`
+        : `<img class="view-media-item" src="${med.dataUrl}" alt="">`
+    ).join('')}</div>`;
+  }
+
+  let videoHtml = '';
+  if (m.videoLink) {
+    const ytMatch = m.videoLink.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
+    if (ytMatch) {
+      videoHtml = `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe></div>`;
+    } else {
+      videoHtml = `<p style="font-size:13px"><a href="${m.videoLink}" target="_blank" style="color:var(--terracotta)">▶ Open video link</a></p>`;
+    }
+  }
+
+  document.getElementById('view-title').textContent = m.title || 'Memory';
+  document.getElementById('view-body').innerHTML = `
+    <div class="view-section" style="border:none;padding-bottom:16px;margin-bottom:16px">
+      <div class="view-date">${dateStr}</div>
+      ${tags ? `<div class="memory-card-tags" style="margin-top:10px">${tags}</div>` : ''}
+    </div>
+    ${mediaHtml}
+    ${videoHtml}
+    ${m.story ? `<div class="view-section"><div class="view-label">The story</div><div class="view-text">${m.story}</div></div>` : ''}
+    ${m.feelings ? `<div class="view-section"><div class="view-label">How I feel</div><div class="view-text">${m.feelings}</div></div>` : ''}
+    ${m.zacoo ? `<div class="view-section"><div class="view-label">Zacoo that day</div><div class="view-text">${m.zacoo}</div></div>` : ''}
+    <div class="view-actions">
+      <button class="btn btn-ghost" onclick="closeModal('view-modal');openAddModal('${m.id}')">Edit</button>
+      <button class="btn btn-ghost" style="color:#c0392b;border-color:#c0392b" onclick="deleteMemory('${m.id}')">Delete</button>
+    </div>`;
+
+  document.getElementById('view-modal').classList.add('open');
+}
+
+function deleteMemory(id) {
+  if (!confirm('Remove this memory?')) return;
+  memories = memories.filter(m => m.id !== id);
+  closeModal('view-modal');
+  renderMemories();
+  scheduleAutoSave();
+}
+
+// ─── UTILS ───
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(memories, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'zacoo-journal-backup.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+</script>
+
+<!-- Google Identity Services -->
+<script src="https://accounts.google.com/gsi/client" onload="gisLoaded()" async defer></script>
+
+</body>
+</html>
